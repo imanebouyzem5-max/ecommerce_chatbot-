@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+  <div class="wrap product-detail-inner">
+    <div class="product-detail-image">
+      <img src="{{ url_for('static', filename='images/products/' + product.image) }}" alt="{{ product.name }}">
+    </div>
+    <div class="product-detail-info">
+      <a href="{{ url_for('home') }}" class="back-link">&larr; Back to shop</a>
+      <span class="product-category">{{ product.category }}</span>
+      <h1>{{ product.name }}</h1>
+      <div class="product-rating">★ {{ product.rating }} rating</div>
+      <p class="product-price big">{{ product.price }} MAD</p>
+      <p class="product-description">{{ product.description }}</p>
+
+      <div class="detail-block">
+        <h3>Colors available</h3>
+        <div class="color-pills">
+          {% for c in product.colors_available %}
+          <span class="color-pill">{{ c }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <form action="{{ url_for('cart_add', product_id=product.id) }}" method="post">
+        <button type="submit" class="btn btn-primary btn-wide">Add to cart</button>
+      </form>
+
+      <ul class="detail-facts">
+        <li>Free shipping on orders over 300 MAD</li>
+        <li>Cash on delivery available</li>
+        <li>14-day easy returns on unworn items</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ store_name }} — Hijabs & modest essentials{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Everyday to eid</p>
+      <h1>Hijabs that move<br>the way you do.</h1>
+      <p class="hero-sub">Chiffon, jersey, silk-feel and modal — soft fabrics,
+      honest prices, and a fit that stays put from morning to night.</p>
+      <a href="#shop" class="btn btn-primary">Shop the collection</a>
+    </div>
+    <div class="hero-fold" aria-hidden="true">
+      <div class="fold-shape fold-1"></div>
+      <div class="fold-shape fold-2"></div>
+      <div class="fold-shape fold-3"></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" class="shop-section">
+  <div class="wrap">
+    <div class="filter-row">
+      {% for cat in categories %}
+      <a href="{{ url_for('home', category=cat) if cat != 'All' else url_for('home') }}"
+         class="filter-pill {{ 'active' if cat == active_category else '' }}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="product-grid">
+      {% for p in products %}
+      <article class="product-card">
+        <a href="{{ url_for('product_detail', product_id=p.id) }}" class="product-image-link">
+          <img src="{{ url_for('static', filename='images/products/' + p.image) }}" alt="{{ p.name }}" class="product-image">
+        </a>
+        <div class="product-info">
+          <span class="product-category">{{ p.category }}</span>
+          <h3><a href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a></h3>
+          <div class="product-rating">★ {{ p.rating }}</div>
+          <div class="product-row">
+            <span class="product-price">{{ p.price }} MAD</span>
+            <form action="{{ url_for('cart_add', product_id=p.id) }}" method="post">
+              <button type="submit" class="btn btn-small">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about-section">
+  <div class="wrap about-inner">
+    <div class="about-block">
+      <h2>Chiffon</h2>
+      <p>Lightweight and breathable — our most popular everyday fabric.</p>
+    </div>
+    <div class="about-block">
+      <h2>Jersey</h2>
+      <p>Stretchy and no-slip. Holds its shape through a full day.</p>
+    </div>
+    <div class="about-block">
+      <h2>Silk-feel</h2>
+      <p>Satin sheen for special occasions — pairs beautifully with eid outfits.</p>
+    </div>
+    <div class="about-block">
+      <h2>Modal</h2>
+      <p>Ultra-soft, matte finish. Structured without being slippery.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}{{ store_name }}{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="{{ url_for('home') }}" class="logo">
+      <span class="logo-mark">۞</span>
+      <span class="logo-text">{{ store_name }}</span>
+    </a>
+    <nav class="main-nav">
+      <a href="{{ url_for('home') }}">Shop</a>
+      <a href="{{ url_for('home') }}#about">Our fabrics</a>
+    </nav>
+    <a href="{{ url_for('cart_view') }}" class="cart-link">
+      Cart
+      <span class="cart-count">{{ cart_count }}</span>
+    </a>
+  </div>
+</header>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <span class="logo-mark small">۞</span>
+      <strong>{{ store_name }}</strong>
+      <p>Modest wear, made to move with you.</p>
+    </div>
+    <div class="footer-links">
+      <span>Shipping across Morocco</span>
+      <span>Cash on delivery available</span>
+      <span>14-day easy returns</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Chat widget -->
+<div id="chat-widget" class="chat-widget">
+  <button id="chat-toggle" class="chat-toggle" aria-label="Open chat">
+    <span class="chat-toggle-icon">💬</span>
+  </button>
+  <div id="chat-panel" class="chat-panel hidden">
+    <div class="chat-panel-header">
+      <span>Ask us anything</span>
+      <button id="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div id="chat-messages" class="chat-messages">
+      <div class="chat-msg bot">Hi! 👋 Ask me about sizing, fabrics, shipping, or returns.</div>
+    </div>
+    <form id="chat-form" class="chat-form">
+      <input id="chat-input" type="text" placeholder="Type a message…" autocomplete="off" />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

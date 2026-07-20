@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Chiffon Everyday Hijab",
+    "category": "Chiffon",
+    "price": 89,
+    "color": "#d9a441",
+    "colors_available": ["Beige", "Dusty Rose", "Sage Green", "Black"],
+    "description": "Lightweight, breathable chiffon hijab perfect for everyday wear. Soft drape, easy to style, non-slip finish.",
+    "rating": 4.7,
+    "image": "chiffon.svg"
+  },
+  {
+    "id": 2,
+    "name": "Jersey Comfort Hijab",
+    "category": "Jersey",
+    "price": 75,
+    "color": "#7a8471",
+    "colors_available": ["Olive", "Charcoal", "Ivory", "Terracotta"],
+    "description": "Stretchy, no-slip jersey fabric that holds its shape all day. Great for active days and easy wrap styles.",
+    "rating": 4.8,
+    "image": "jersey.svg"
+  },
+  {
+    "id": 3,
+    "name": "Premium Silk-Feel Hijab",
+    "category": "Silk",
+    "price": 145,
+    "color": "#8a3b5d",
+    "colors_available": ["Burgundy", "Emerald", "Navy", "Champagne"],
+    "description": "Luxurious satin-silk finish with a beautiful sheen. Perfect for special occasions and eid celebrations.",
+    "rating": 4.9,
+    "image": "silk.svg"
+  },
+  {
+    "id": 4,
+    "name": "Printed Floral Hijab",
+    "category": "Printed",
+    "price": 95,
+    "color": "#c17b5a",
+    "colors_available": ["Blush Floral", "Blue Paisley", "Earth Tones"],
+    "description": "Hand-selected floral and geometric prints on soft chiffon. Adds a pop of pattern to any outfit.",
+    "rating": 4.6,
+    "image": "printed.svg"
+  },
+  {
+    "id": 5,
+    "name": "Kids Hijab Set",
+    "category": "Kids",
+    "price": 55,
+    "color": "#e0b0a0",
+    "colors_available": ["Pink", "Lavender", "Mint", "Sky Blue"],
+    "description": "Soft, gentle fabric sized for young girls. Easy pull-on style with no pins needed.",
+    "rating": 4.9,
+    "image": "kids.svg"
+  },
+  {
+    "id": 6,
+    "name": "Modal Premium Hijab",
+    "category": "Modal",
+    "price": 120,
+    "color": "#4c5b61",
+    "colors_available": ["Slate", "Taupe", "Deep Plum", "Cream"],
+    "description": "Ultra-soft modal blend with a matte finish. Holds structure beautifully without being slippery.",
+    "rating": 4.8,
+    "image": "modal.svg"
+  },
+  {
+    "id": 7,
+    "name": "Underscarf Cap (2-pack)",
+    "category": "Accessories",
+    "price": 40,
+    "color": "#3d3d3d",
+    "colors_available": ["Black", "Beige", "White"],
+    "description": "Breathable jersey underscarf caps for a secure, snag-free base under any hijab.",
+    "rating": 4.5,
+    "image": "cap.svg"
+  },
+  {
+    "id": 8,
+    "name": "Hijab Pin & Magnet Set",
+    "category": "Accessories",
+    "price": 30,
+    "color": "#b08d57",
+    "colors_available": ["Gold tone", "Silver tone", "Rose gold"],
+    "description": "12-piece set of pins and magnetic clasps for secure, fabric-friendly styling.",
+    "rating": 4.4,
+    "image": "pins.svg"
+  }
+]

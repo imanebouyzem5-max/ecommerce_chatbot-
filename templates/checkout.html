@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Checkout — {{ store_name }}{% endblock %}
+
+{% block content %}
+<section class="checkout-section">
+  <div class="wrap">
+    {% if confirmed %}
+    <div class="confirmation">
+      <h1>Thank you, {{ order_name }}! 🎉</h1>
+      <p>Your order has been placed. You'll receive a confirmation call to arrange delivery.</p>
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Continue shopping</a>
+    </div>
+    {% else %}
+    <h1>Checkout</h1>
+    {% if items %}
+    <div class="checkout-grid">
+      <form method="post" class="checkout-form">
+        <label>Full name<input type="text" name="name" required></label>
+        <label>Phone number<input type="tel" name="phone" required></label>
+        <label>City<input type="text" name="city" required></label>
+        <label>Delivery address<textarea name="address" rows="3" required></textarea></label>
+        <fieldset>
+          <legend>Payment method</legend>
+          <label class="radio-label"><input type="radio" name="payment" value="cod" checked> Cash on delivery</label>
+          <label class="radio-label"><input type="radio" name="payment" value="card"> Card at checkout</label>
+        </fieldset>
+        <button type="submit" class="btn btn-primary btn-wide">Place order — {{ total }} MAD</button>
+      </form>
+
+      <div class="order-summary">
+        <h3>Order summary</h3>
+        {% for item in items %}
+        <div class="summary-row"><span>{{ item.name }} × {{ item.qty }}</span><span>{{ item.line_total }} MAD</span></div>
+        {% endfor %}
+        <div class="summary-row"><span>Shipping</span><span>{{ "Free" if shipping == 0 else (shipping ~ " MAD") }}</span></div>
+        <div class="summary-row total"><span>Total</span><span>{{ total }} MAD</span></div>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <p>Your cart is empty — add something before checking out.</p>
+      <a href="{{ url_for('home') }}" class="btn btn-primary">Browse the collection</a>
+    </div>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
